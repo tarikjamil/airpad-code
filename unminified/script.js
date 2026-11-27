@@ -229,3 +229,13 @@ document.addEventListener("DOMContentLoaded", function () {
     window.location.href = window.location.origin + newPath;
   }
 });
+
+// AIRPAD chatbot widget (hosted on Netlify)
+(function () {
+  if (window.__AIRPAD_CHATBOT_BOOT__) return;
+  window.__AIRPAD_CHATBOT_BOOT__ = true;
+  var s = document.createElement("script");
+  s.src = "https://airpad-code.pages.dev/chatbot.js";
+  s.defer = true;
+  document.head.appendChild(s);
+})();

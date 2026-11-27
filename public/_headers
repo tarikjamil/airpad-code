@@ -1,0 +1,16 @@
+/chatbot.js
+  Cache-Control: public, max-age=300
+
+/chatbot.css
+  Cache-Control: public, max-age=300
+
+/script.js
+  Cache-Control: public, max-age=300
+
+/style.css
+  Cache-Control: public, max-age=300
+
+/api/*
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: POST, OPTIONS
+  Access-Control-Allow-Headers: Content-Type

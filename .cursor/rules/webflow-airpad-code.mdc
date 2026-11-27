@@ -1,0 +1,42 @@
+---
+description: Pin Webflow MCP and site identity for this repo only
+alwaysApply: true
+---
+
+# Webflow — airpad-code (project-scoped)
+
+Use **only** this project's Webflow MCP server. Do not use any other Webflow MCP.
+
+## MCP server (required)
+
+- **MCP server name:** `webflow-airpad-code`
+- Config: `.cursor/mcp.json` → `url: https://mcp.webflow.com/mcp` only
+- **Never** use `plugin-webflow-webflow` or another repo's Webflow MCP connection
+- **Never** fall back to a different MCP if this one is missing, unauthenticated, or shows 0 tools — ask the user to fix/authenticate `webflow-airpad-code` instead
+
+## Site identity
+
+| Field | Value |
+| --- | --- |
+| Display name | Airpad |
+| Short name / subdomain | `airpad` |
+| Site ID | `64f5e586b2064353a5b1a452` |
+| Staging URL | https://airpad.webflow.io |
+| Live URL(s) | https://www.airpad.ch · https://airpad.ch (→ www) |
+| Custom code host | https://airpad-code.pages.dev (Cloudflare Pages; hosts `script.js` / `style.css` + chatbot API) |
+
+## Safety
+
+- Do not publish, edit CMS, or change Designer content until the user confirms auth is green **and** tools > 0, and sites have been listed via `webflow-airpad-code` to verify only this site/workspace is in scope.
+
+## Troubleshooting (0 tools while green)
+
+If `webflow-airpad-code` is green but shows 0 tools:
+
+1. Disable the Webflow plugin MCP (`plugin-webflow-webflow`) in this workspace
+2. Logout/clear auth on `webflow-airpad-code`
+3. Authenticate again
+4. In OAuth, select the correct workspace and CHECK this site (greyed-out = not owner/admin → will stay at 0 tools)
+5. Confirm UI shows ~37 tools, not 0
+
+Healthy log signal: `auth=valid` (not `auth=unknown`)

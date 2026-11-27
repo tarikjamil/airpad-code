@@ -1,0 +1,10 @@
+name = "airpad-code"
+compatibility_date = "2025-11-01"
+pages_build_output_dir = "public"
+
+# Non-secret defaults (override in Cloudflare dashboard if needed)
+[vars]
+OPENAI_MODEL = "gpt-4o-mini"
+
+# Secret required:
+#   npx wrangler pages secret put OPENAI_API_KEY --project-name=airpad-code
