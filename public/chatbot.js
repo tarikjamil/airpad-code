@@ -78,15 +78,52 @@
       .replace(/"/g, "&quot;");
   }
 
-  function formatMessage(text) {
-    var safe = escapeHtml(text);
-    safe = safe.replace(
-      /(https?:\/\/[^\s<]+)/g,
-      '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>'
+  function cleanUrl(url) {
+    return String(url || "").replace(/[)\].,;:!?]+$/g, "");
+  }
+
+  function linkHtml(url, label) {
+    var href = cleanUrl(url);
+    var text = label != null ? label : href;
+    if (!/^https?:\/\//i.test(href)) return escapeHtml(text);
+    return (
+      '<a href="' +
+      escapeHtml(href) +
+      '" target="_blank" rel="noopener noreferrer">' +
+      escapeHtml(text) +
+      "</a>"
     );
+  }
+
+  function formatMessage(text) {
+    var raw = String(text || "");
+    var stored = [];
+    // Convert markdown links first: [label](https://...)
+    raw = raw.replace(
+      /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,
+      function (_, label, url) {
+        var token = "@@AIRPADLINK" + stored.length + "@@";
+        stored.push(linkHtml(cleanUrl(url), label));
+        return token;
+      }
+    );
+    var safe = escapeHtml(raw);
+    // Bare URLs — strip trailing punctuation so "https://…/reserve)." stays clean
+    safe = safe.replace(/(https?:\/\/[^\s<]+)/g, function (match) {
+      var trailing = "";
+      var url = match;
+      while (/[)\].,;:!?]$/.test(url)) {
+        trailing = url.slice(-1) + trailing;
+        url = url.slice(0, -1);
+      }
+      return linkHtml(url) + escapeHtml(trailing);
+    });
     safe = safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
     safe = safe.replace(/(^|\n)- (.+)/g, "$1• $2");
     safe = safe.replace(/\n/g, "<br>");
+    for (var i = 0; i < stored.length; i++) {
+      safe = safe.split("@@AIRPADLINK" + i + "@@").join(stored[i]);
+    }
     return safe;
   }
 
