@@ -4,7 +4,9 @@
   --airpad-chat-border: rgba(240, 236, 236, 0.14);
   --airpad-chat-text: #f0ecec;
   --airpad-chat-muted: rgba(240, 236, 236, 0.62);
-  --airpad-chat-accent: #f0ecec;
+  --airpad-chat-accent: #e8ff00;
+  --airpad-chat-fluo: #e8ff00;
+  --airpad-chat-fluo-ink: #141414;
   --airpad-chat-user: #2a2a2a;
   --airpad-chat-bot: #1a1a1a;
   --airpad-chat-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
@@ -25,20 +27,28 @@
 .airpad-chat-launcher {
   width: 58px;
   height: 58px;
-  border: 1px solid var(--airpad-chat-border);
+  border: 1px solid rgba(232, 255, 0, 0.55);
   border-radius: 999px;
-  background: var(--airpad-chat-bg);
-  color: var(--airpad-chat-text);
-  box-shadow: var(--airpad-chat-shadow);
+  background: var(--airpad-chat-fluo);
+  color: var(--airpad-chat-fluo-ink);
+  box-shadow:
+    0 0 0 1px rgba(232, 255, 0, 0.25),
+    0 10px 28px rgba(232, 255, 0, 0.35),
+    0 18px 48px rgba(0, 0, 0, 0.35);
   cursor: pointer;
   display: grid;
   place-items: center;
-  transition: transform 0.25s ease, background 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
 }
 
 .airpad-chat-launcher:hover,
 .airpad-chat-launcher:focus-visible {
-  transform: translateY(-2px) scale(1.03);
+  transform: translateY(-2px) scale(1.04);
+  filter: brightness(1.05);
+  box-shadow:
+    0 0 0 1px rgba(232, 255, 0, 0.4),
+    0 12px 32px rgba(232, 255, 0, 0.45),
+    0 18px 48px rgba(0, 0, 0, 0.35);
   outline: none;
 }
 
@@ -201,8 +211,8 @@
 .airpad-chat-send {
   border: 0;
   border-radius: 12px;
-  background: var(--airpad-chat-accent);
-  color: #141414;
+  background: var(--airpad-chat-fluo);
+  color: var(--airpad-chat-fluo-ink);
   font: inherit;
   font-size: 13px;
   font-weight: 600;
